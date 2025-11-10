@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio Button Selection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Please Make Your Selection</h1>
+        
+        <form id="radioForm">
+            <div class="question">
+                <h2>Do you agree with the terms and conditions?</h2>
+                
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="yes" name="answer" value="yes">
+                        <label for="yes">Yes</label>
+                    </div>
+                    
+                    <div class="radio-option">
+                        <input type="radio" id="no" name="answer" value="no">
+                        <label for="no">No</label>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-btn">Submit</button>
+            <div id="result" class="result"></div>
+        </form>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
