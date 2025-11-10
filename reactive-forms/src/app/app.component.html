@@ -1,15 +1,16 @@
 <div class="container-fluid">
+  <!-- Original Registration Form -->
   <h2>Registration Form</h2>
 
   <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
     <div class="form-group">
       <label>Username</label>
-      <input type="text" [class.is-invalid]="userName.invalid && userName.touched" formControlName="userName" class="form-control">
-      <!-- <small class="text-danger" [class.d-none]="userName.valid || userName.untouched">Username is required</small> -->
-      <div *ngIf="userName.invalid && userName.touched">
-        <small class="text-danger" *ngIf="userName.errors?.required">Username is required</small>
-        <small class="text-danger" *ngIf="userName.errors?.minlength">Username must be at least 3 characters</small>
-        <small class="text-danger" *ngIf="userName.errors?.forbiddenName">'{{userName.errors?.forbiddenName.value}}' username not allowed</small>
+      <input type="text" [class.is-invalid]="userName?.invalid && userName?.touched" formControlName="userName" class="form-control">
+      <!-- <small class="text-danger" [class.d-none]="userName?.valid || userName?.untouched">Username is required</small> -->
+      <div *ngIf="userName?.invalid && userName?.touched">
+        <small class="text-danger" *ngIf="userName?.errors?.required">Username is required</small>
+        <small class="text-danger" *ngIf="userName?.errors?.minlength">Username must be at least 3 characters</small>
+        <small class="text-danger" *ngIf="userName?.errors?.forbiddenName">'{{userName?.errors?.forbiddenName.value}}' username not allowed</small>
       </div>
     </div>
 
@@ -27,8 +28,8 @@
     <div class="form-group">
       <label>Email</label>
       <button type="button" class="btn btn-secondary btn-sm m-2" (click)="addAlternateEmail()">Add e-mail</button>
-      <input type="text" [class.is-invalid]="email.invalid && email.touched" formControlName="email" class="form-control">
-      <small class="text-danger" [class.d-none]="email.valid || email.untouched">Email is required</small>
+      <input type="text" [class.is-invalid]="email?.invalid && email?.touched" formControlName="email" class="form-control">
+      <small class="text-danger" [class.d-none]="email?.valid || email?.untouched">Email is required</small>
       <div formArrayName="alternateEmails" *ngFor="let email of alternateEmails.controls; let i=index">
         <input type="text" class="form-control my-1" [formControlName]="i">
       </div>
@@ -68,3 +69,7 @@
   {{registrationForm.status | json}}
   {{registrationForm.value | json}}
 </div>
+
+<!-- New User Form Component -->
+<hr style="margin: 40px 0; border: 2px solid #ddd;">
+<app-user-form></app-user-form>
